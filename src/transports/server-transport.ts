@@ -49,25 +49,23 @@ export abstract class ServerTransport {
 
     const routerForMethod = this.routers.find((r) => r.isMethodImplemented(method));
 
-    let res = {
+    const res = {
       id,
       jsonrpc: "2.0",
     };
 
     if (routerForMethod === undefined) {
       // method not found in any of the routers.
-      res = {
+      return {
         ...res,
         ...Router.methodNotFoundHandler(method)
       };
     } else {
-      res = {
+      return {
         ...res,
-        ...await routerForMethod.call(method, params)
+        result: await routerForMethod.methods[method](params)
       };
     }
-
-    return res;
   }
 }
 export default ServerTransport;

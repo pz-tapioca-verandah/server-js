@@ -15,7 +15,7 @@ export declare class Router {
             message: string;
         };
     };
-    private methods;
+    methods: MethodMapping;
     private methodCallValidator;
     constructor(openrpcDocument: OpenrpcDocument, methodMapping: MethodMapping | MockModeSettings);
     call(methodName: string, params: any): Promise<{

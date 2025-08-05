@@ -26,24 +26,23 @@ class ServerTransport {
             throw new Error("No router configured");
         }
         const routerForMethod = this.routers.find((r) => r.isMethodImplemented(method));
-        let res = {
+        const res = {
             id,
             jsonrpc: "2.0",
         };
         if (routerForMethod === undefined) {
             // method not found in any of the routers.
-            res = {
+            return {
                 ...res,
                 ...router_1.Router.methodNotFoundHandler(method)
             };
         }
         else {
-            res = {
+            return {
                 ...res,
-                ...await routerForMethod.call(method, params)
+                result: await routerForMethod.methods[method](params)
             };
         }
-        return res;
     }
 }
 exports.ServerTransport = ServerTransport;

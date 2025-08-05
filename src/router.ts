@@ -51,7 +51,7 @@ export class Router {
       },
     };
   }
-  private methods: MethodMapping;
+  public methods: MethodMapping;
   private methodCallValidator: MethodCallValidator;
 
   constructor(
