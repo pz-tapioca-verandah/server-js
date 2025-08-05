@@ -21,7 +21,8 @@ class HTTPSServerTransport extends server_transport_1.default {
             middleware: [
                 (0, cors_1.default)(corsOptions),
                 (0, body_parser_1.json)({
-                    limit: "1mb"
+                    limit: "1mb",
+                    type: "application/octet-stream",
                 }),
                 ...options.middleware,
             ],
@@ -56,7 +57,7 @@ class HTTPSServerTransport extends server_transport_1.default {
         else {
             result = await super.routerHandler(req.body);
         }
-        res.setHeader("Content-Type", "application/json");
+        res.setHeader("Content-Type", "application/octet-stream");
         res.end(JSON.stringify(result));
     }
 }
